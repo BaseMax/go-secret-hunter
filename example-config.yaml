@@ -1,0 +1,45 @@
+paths:
+    - .
+    - src/
+include_git: true
+max_depth: -1
+workers: 8
+ignore_patterns:
+    - node_modules/
+    - .git/
+    - vendor/
+    - '*.min.js'
+    - '*.min.css'
+    - '*.lock'
+    - '*.log'
+    - '*.sum'
+allowed_secrets: []
+file_extensions:
+    - .go
+    - .py
+    - .js
+    - .ts
+    - .java
+    - .rb
+    - .php
+    - .c
+    - .cpp
+    - .h
+    - .cs
+    - .sh
+    - .yaml
+    - .yml
+    - .json
+    - .xml
+    - .env
+    - .config
+    - .ini
+    - .toml
+output_format: sarif
+output_file: secrets-report.sarif
+verbose: true
+custom_patterns:
+    - name: Custom API Key
+      pattern: custom[_\-]?api[_\-]?key[_\-]?[:=]\s*['\"]?([a-zA-Z0-9]{32})['\"]?
+      description: Custom API Key Pattern
+      entropy: 3.5
