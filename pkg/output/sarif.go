@@ -37,12 +37,17 @@ type SARIFDriver struct {
 
 // SARIFRule represents a detection rule
 type SARIFRule struct {
-	ID               string              `json:"id"`
-	Name             string              `json:"name"`
-	ShortDescription SARIFMessage        `json:"shortDescription"`
-	FullDescription  SARIFMessage        `json:"fullDescription"`
-	DefaultLevel     string              `json:"defaultConfiguration"`
-	Properties       SARIFRuleProperties `json:"properties"`
+	ID                   string                   `json:"id"`
+	Name                 string                   `json:"name"`
+	ShortDescription     SARIFMessage             `json:"shortDescription"`
+	FullDescription      SARIFMessage             `json:"fullDescription"`
+	DefaultConfiguration SARIFDefaultConfiguration `json:"defaultConfiguration"`
+	Properties           SARIFRuleProperties      `json:"properties"`
+}
+
+// SARIFDefaultConfiguration represents default configuration for a rule
+type SARIFDefaultConfiguration struct {
+	Level string `json:"level"`
 }
 
 // SARIFRuleProperties represents rule properties
@@ -123,7 +128,9 @@ func (f *SARIFFormatter) Format(findings []detector.Finding) ([]byte, error) {
 				FullDescription: SARIFMessage{
 					Text: finding.Description,
 				},
-				DefaultLevel: "warning",
+				DefaultConfiguration: SARIFDefaultConfiguration{
+					Level: "warning",
+				},
 				Properties: SARIFRuleProperties{
 					Tags:      []string{"security", "secret"},
 					Precision: "high",
